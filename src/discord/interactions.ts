@@ -12,7 +12,6 @@ import {
 } from 'discord.js';
 import * as bridge from '../bridge/agent-client.js';
 import { t } from '../i18n/index.js';
-import { getTicketConfig } from '../features/tickets.js';
 import { fetchPlayerInfo, playerSummaryLine } from '../commands/_resolve.js';
 import { fetchVehicleById, vehicleSummaryLine } from '../commands/_vehicle-resolve.js';
 
@@ -248,36 +247,6 @@ export async function handleButton(interaction: ButtonInteraction) {
 
     if (!bridge.isReady()) {
         await interaction.reply({ content: `⚠️ ${t('common.notConnected')}`, ephemeral: true });
-        return;
-    }
-
-    if (prefix === 'transcript' && action === 'view' && targetId) {
-        const viewerRoleId = getTicketConfig().viewerRoleId;
-        if (viewerRoleId) {
-            const member = interaction.guild
-                ? await interaction.guild.members.fetch(interaction.user.id).catch(() => null)
-                : null;
-            const allowed = !!member && (
-                member.roles.cache.has(viewerRoleId) ||
-                member.permissions.has(PermissionFlagsBits.ManageGuild)
-            );
-            if (!allowed) {
-                await interaction.reply({ content: `⛔ ${t('ticket.log.noViewPermission')}`, ephemeral: true });
-                return;
-            }
-        }
-
-        await interaction.deferReply({ ephemeral: true });
-        try {
-            const res = await bridge.call('user.non-actions:tickets.transcript_link', { ticketId: Number(targetId) });
-            if (!res?.url) throw new Error(t('ticket.log.grantFailed'));
-            const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
-                new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel(t('ticket.log.openTranscript')).setURL(res.url),
-            );
-            await interaction.editReply({ content: t('ticket.log.grantReady'), components: [row] });
-        } catch (e: any) {
-            await interaction.editReply({ content: `⚠️ ${e?.message || t('ticket.log.grantFailed')}` });
-        }
         return;
     }
 

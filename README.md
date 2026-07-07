@@ -13,7 +13,6 @@ all with slash commands in **12 languages**.
 - **Info** — player lookup, ban list, vehicle lookup.
 - **Teams & whitelist** — list/inspect teams, add/remove members, manage the whitelist and its mode.
 - **Event announcements** — auto-post to a channel (and DM staff) when an in-game event is scheduled.
-- **Ticket log** — post a log with the transcript link when a ticket is closed in-game.
 - **Role / staff sync** *(optional)* — mirror roles and staff between Discord and the game.
 - **12 languages** — English, Türkçe, Deutsch, Français, Español, Português, Русский, Polski, Nederlands, Italiano, Română, العربية. Switch any time with `/language`.
 
@@ -67,7 +66,6 @@ all with slash commands in **12 languages**.
 | Teams | `/teamlist` · `/teaminfo` · `/teamadd` · `/teamremove` |
 | Whitelist | `/whitelist` · `/whitelistadd` · `/whitelistremove` · `/whitelistmode` |
 | Events | `/events` · `/event` · `/event-channel` |
-| Tickets | `/ticket-channel` |
 | System | `/language` |
 
 Slash commands are registered per Discord guild, so they appear instantly.

@@ -53,8 +53,6 @@ import { eventsListCommand }   from './event/list.js';
 import { eventDetailCommand }  from './event/detail.js';
 import { eventChannelCommand } from './event/channel.js';
 
-import { ticketChannelCommand } from './ticket/channel.js';
-
 import { languageCommand } from './system/language.js';
 
 import { setRoleCommand } from './admin/setrole.js';
@@ -108,8 +106,6 @@ export function loadCommands(): BotCommand[] {
         eventsListCommand,
         eventDetailCommand,
         eventChannelCommand,
-
-        ticketChannelCommand,
 
         languageCommand,
 

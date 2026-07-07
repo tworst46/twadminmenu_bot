@@ -5,7 +5,6 @@ import * as bridge from './bridge/agent-client.js';
 import * as roleSync from './sync/role-sync.js';
 import { initTeamSync } from './sync/team-sync.js';
 import { registerEventSubscriptions } from './features/events.js';
-import { registerTicketSubscriptions } from './features/tickets.js';
 
 console.log('[bot] tw-adminmenu Discord Bot starting...');
 console.log(`[bot] env: ${config.nodeEnv}`);
@@ -24,8 +23,6 @@ console.log(`[bot] env: ${config.nodeEnv}`);
         console.log('[bot] Bot is running. Press Ctrl+C to stop.');
 
         registerEventSubscriptions(client);
-
-        registerTicketSubscriptions(client);
 
         if (config.roleSyncEnabled && config.botGuildId) {
             bridge.waitReady().then(async () => {
